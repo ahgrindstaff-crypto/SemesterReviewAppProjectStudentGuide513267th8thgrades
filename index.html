@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Room App — Student Reference Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Share+Tech+Mono&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #1a1a2e;
+    --mid:       #2c3a5e;
+    --muted:     #5a6a8a;
+    --rule:      #d0d8ea;
+    --accent:    #0044aa;
+    --cyan-dark: #005580;
+    --amber:     #8a6200;
+    --green:     #004d22;
+    --orange:    #b84000;
+    --bg-code:   #f4f6fb;
+    --bg-amber:  #fffde7;
+    --bg-green:  #f0f9f0;
+    --bg-orange: #fff5f0;
+    --border-code: #c8d4ea;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: white;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .page {
+    width: 760px;
+    margin: 0 auto;
+    padding: 32px 48px 48px;
+  }
+
+  /* HEADER */
+  .doc-header {
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+
+  .doc-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px; font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+
+  .doc-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border: 1.5px solid var(--ink);
+    padding: 4px 12px; border-radius: 20px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .doc-sub { font-size: 12px; color: var(--muted); }
+
+  .meta-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px; margin-top: 12px;
+  }
+  .meta-field {
+    font-size: 11.5px; color: var(--muted);
+    border-bottom: 1.5px solid var(--rule);
+    padding-bottom: 3px;
+    display: flex; gap: 6px; align-items: flex-end;
+  }
+  .meta-field label { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  /* SECTION */
+  .section { margin-bottom: 22px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 11px;
+  }
+
+  .snum {
+    width: 28px; height: 28px;
+    background: var(--ink); color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px; font-weight: 900;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13.5px; font-weight: 800;
+    letter-spacing: -0.1px;
+    color: var(--ink);
+  }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--bg-code);
+    border: 1px solid var(--border-code);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px; line-height: 1.8;
+    color: var(--ink);
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+
+  .code-block.amber-left { border-left-color: #c8a000; }
+  .code-block.orange-left { border-left-color: var(--orange); }
+
+  .kw  { color: #0044cc; font-weight: 500; }
+  .key { color: #005580; }
+  .str { color: #7a3200; }
+  .num { color: #004d22; font-weight: 600; }
+  .cmt { color: #7a8aa0; font-style: italic; }
+  .hl  { color: var(--orange); font-weight: 600; } /* student-editable */
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: 7px; padding: 11px 15px;
+    font-size: 13px; line-height: 1.55;
+    margin: 10px 0;
+  }
+  .callout .clbl {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .callout.yellow { background: var(--bg-amber); border: 1px solid #d4b800; border-left: 4px solid #c8a000; }
+  .callout.yellow .clbl { color: var(--amber); }
+  .callout.green  { background: var(--bg-green); border: 1px solid #88bb88; border-left: 4px solid #006622; }
+  .callout.green  .clbl { color: var(--green); }
+  .callout.orange { background: var(--bg-orange); border: 1px solid #ffaa88; border-left: 4px solid var(--orange); }
+  .callout.orange .clbl { color: var(--orange); }
+
+  /* INDEX VISUAL */
+  .index-row { display: flex; gap: 8px; margin: 10px 0; }
+  .idx-card {
+    flex: 1; border: 1.5px solid var(--rule); border-radius: 7px;
+    padding: 9px 6px; text-align: center; background: var(--bg-code);
+  }
+  .idx-card .ibig {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1;
+  }
+  .idx-card .ilbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .idx-card.hi { border-color: var(--accent); background: #e8efff; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0; }
+  th {
+    background: var(--ink); color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9.5px; letter-spacing: 0.5px;
+    padding: 7px 12px; text-align: left;
+  }
+  td { padding: 7px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg-code); }
+  td.mono { font-family: 'Share Tech Mono', monospace; font-size: 11.5px; color: var(--accent); }
+  td.cen { text-align: center; font-size: 15px; }
+
+  /* DEPLOY STEPS */
+  .step-list { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; gap: 11px; align-items: flex-start; }
+  .step-dot {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--accent); color: var(--accent);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-body { flex: 1; font-size: 13px; line-height: 1.45; }
+  .step-body em {
+    font-style: normal; font-family: 'Share Tech Mono', monospace;
+    font-size: 11.5px; background: var(--bg-code);
+    border: 1px solid var(--border-code);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .why {
+    margin-top: 4px; padding-left: 10px;
+    border-left: 2px solid var(--rule);
+    font-size: 11.5px; color: var(--muted); line-height: 1.45;
+  }
+  .why strong { color: var(--orange); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; }
+  .cbox { min-width: 17px; height: 17px; border: 2px solid var(--mid); border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+
+  hr { border: none; border-top: 1px solid var(--rule); margin: 18px 0; }
+
+  code {
+    font-family: 'Share Tech Mono', monospace; font-size: 11.5px;
+    background: var(--bg-code); border: 1px solid var(--border-code);
+    padding: 1px 4px; border-radius: 3px;
+  }
+
+  @media print {
+    body { font-size: 12px; }
+    .page { padding: 18px 30px; }
+    .code-block { font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="header-top">
+      <div class="doc-title">🔒 ESCAPE ROOM — Student Reference Guide</div>
+      <div class="doc-badge">2025–2026 EOY Review App</div>
+    </div>
+    <div class="doc-sub">HTML · CSS · JavaScript &nbsp;|&nbsp; Blue Valley 229 &nbsp;|&nbsp; Due: Friday, May 15</div>
+    <div class="meta-row">
+      <div class="meta-field"><label>Name:</label>&nbsp;</div>
+      <div class="meta-field"><label>Period:</label>&nbsp;</div>
+      <div class="meta-field"><label>Date:</label>&nbsp;</div>
+    </div>
+  </div>
+
+  <!-- PART 1: THE ORANGE ZONE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="snum">1</div>
+      <h2>The Orange Zone — The Only Section You Edit</h2>
+    </div>
+
+    <p style="margin-bottom:10px; font-size:13px;">The template has <strong>two sections in orange font</strong>. You touch <em>nothing else</em> — not the punctuation, not the HTML, not the CSS. Only the values inside quotation marks and the <code>answer</code> number.</p>
+
+    <div class="callout orange">
+      <div class="clbl">⚠ Rule #1 — The Golden Rule</div>
+      <strong>Only change text inside quotation marks and the number after <code>answer:</code></strong><br>
+      Do NOT add, remove, or change commas, curly braces, brackets, colons, or semicolons outside of quotes.
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PART 2: CONFIG BLOCK -->
+  <div class="section">
+    <div class="section-header">
+      <div class="snum">2</div>
+      <h2>The CONFIG Block — Your App's Identity</h2>
+    </div>
+
+    <p style="margin-bottom:10px; font-size:13px;">This block sets your app's splash screen title, subtitle, and the info that appears on results. Change the <span class="hl" style="background:#fff5f0; padding:1px 4px; border-radius:3px; font-family:'Share Tech Mono',monospace; font-size:12px;">orange values</span> only.</p>
+
+    <div class="code-block amber-left">
+<span class="kw">const</span> <span class="key">CONFIG</span> = {
+  <span class="key">title</span>:      <span class="hl">"Your App Title Here"</span>,         <span class="cmt">// splash screen heading</span>
+  <span class="key">subtitle</span>:   <span class="hl">"Your Topic or Unit Name"</span>,      <span class="cmt">// shown under title</span>
+  <span class="key">teacher</span>:    <span class="hl">"Your Name"</span>,                    <span class="cmt">// shows on results page</span>
+  <span class="key">subject</span>:    <span class="hl">"Blue Valley 229  |  CS"</span>,       <span class="cmt">// keep this as-is</span>
+  <span class="key">storageKey</span>: <span class="hl">"bv229_yourname_v1"</span>             <span class="cmt">// unique to you — no spaces!</span>
+};
+    </div>
+
+    <div class="callout yellow">
+      <div class="clbl">💡 About storageKey</div>
+      This saves your progress in the browser. Use your name and a version number (like <code>bv229_alex_v1</code>). No spaces allowed. If you want everyone to start fresh, change <code>v1</code> to <code>v2</code>.
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PART 3: QUESTIONS ARRAY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="snum">3</div>
+      <h2>The QUESTIONS Array — Your 20 Review Questions</h2>
+    </div>
+
+    <p style="margin-bottom:10px; font-size:13px;">Every question follows this exact pattern. Each one is a JavaScript <strong>object</strong> — a set of labeled values. You need <strong>20 of these objects</strong>, separated by commas.</p>
+
+    <div class="code-block">
+{
+  <span class="key">room</span>:     <span class="hl">"Fun Room Name"</span>,                  <span class="cmt">// badge label in the app</span>
+  <span class="key">question</span>: <span class="hl">"Your question goes here?"</span>,
+  <span class="key">choices</span>:  [
+    <span class="hl">"First answer choice"</span>,    <span class="cmt">// index position 0</span>
+    <span class="hl">"Second answer choice"</span>,   <span class="cmt">// index position 1</span>
+    <span class="hl">"Third answer choice"</span>,    <span class="cmt">// index position 2</span>
+    <span class="hl">"Fourth answer choice"</span>    <span class="cmt">// index position 3</span>
+  ],
+  <span class="key">answer</span>:   <span class="num">0</span>,                          <span class="cmt">// ← set to 0, 1, 2, or 3</span>
+  <span class="key">hint</span>:     <span class="hl">"A clue shown after a wrong attempt."</span>
+}
+    </div>
+
+    <div class="callout yellow">
+      <div class="clbl">⚡ Zero-Indexing — Why the answer uses 0–3</div>
+      Computers start counting at <strong>0</strong>, not 1. Your <code>choices</code> array has positions <strong>0, 1, 2, 3</strong>. This is called <strong>zero-indexing</strong> and shows up everywhere in programming.
+    </div>
+
+    <div style="margin: 10px 0 4px; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:0.5px; font-family:'Orbitron',sans-serif;">THE FOUR POSITIONS:</div>
+    <div class="index-row">
+      <div class="idx-card hi"><div class="ibig">0</div><div class="ilbl">1st choice</div></div>
+      <div class="idx-card"><div class="ibig">1</div><div class="ilbl">2nd choice</div></div>
+      <div class="idx-card"><div class="ibig">2</div><div class="ilbl">3rd choice</div></div>
+      <div class="idx-card"><div class="ibig">3</div><div class="ilbl">4th choice</div></div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:6px;">Example: If your <em>third</em> answer choice is correct, write <code>answer: 2</code></p>
+  </div>
+
+  <hr>
+
+  <!-- PART 4: CODING RULES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="snum">4</div>
+      <h2>Coding Rules — What Makes Your App Work</h2>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Rule</th>
+          <th style="width:57%">What It Means</th>
+          <th style="width:15%">✓ Done?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">5 fields per question</td>
+          <td>Every question object needs all five: <code>room</code>, <code>question</code>, <code>choices</code>, <code>answer</code>, <code>hint</code>. Missing one breaks that question.</td>
+          <td class="cen">☐</td>
+        </tr>
+        <tr>
+          <td class="mono">Quotes around all text</td>
+          <td>Every string value must be in <code>"double quotes"</code>. A missing quote breaks the entire app.</td>
+          <td class="cen">☐</td>
+        </tr>
+        <tr>
+          <td class="mono">answer: 0, 1, 2, or 3</td>
+          <td>This is a <strong>number</strong>, no quotes: <code>answer: 2</code> not <code>answer: "2"</code>. It must match a valid position in your <code>choices</code> array.</td>
+          <td class="cen">☐</td>
+        </tr>
+        <tr>
+          <td class="mono">2–4 choices only</td>
+          <td>Each question can have 2, 3, or 4 choices. If you use 3 choices, valid <code>answer</code> values are 0, 1, or 2 only.</td>
+          <td class="cen">☐</td>
+        </tr>
+        <tr>
+          <td class="mono">Commas between items</td>
+          <td>Choices separated by commas. Last choice before <code>]</code> has no comma. Each question object (except the last) followed by a comma before the next <code>{</code>.</td>
+          <td class="cen">☐</td>
+        </tr>
+        <tr>
+          <td class="mono">Exactly 20 questions</td>
+          <td>Count your objects — each starts with <code>{</code> and ends with <code>}</code>. You need exactly 20 in the array.</td>
+          <td class="cen">☐</td>
+        </tr>
+        <tr>
+          <td class="mono">storageKey is unique</td>
+          <td>No two students should share the same <code>storageKey</code>. Include your name in it, no spaces.</td>
+          <td class="cen">☐</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout orange">
+      <div class="clbl">⚠ Most Common Mistake</div>
+      A single missing comma or quote breaks the <em>entire app</em>. If your app doesn't load, scan for missing punctuation — especially after the last choice in each question and after each closing <code>}</code>.
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PART 5: DEPLOY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="snum">5</div>
+      <h2>Deploy Your App: TextEdit → Google Sites</h2>
+    </div>
+
+    <div class="step-list">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-body"><strong>Copy your full HTML code</strong> from Google Docs or Microsoft Word. Select all, then copy.</div>
+      </div>
+      <div class="step">
+        <div class="step-dot">2</div>
+        <div class="step-body"><strong>Open TextEdit</strong> using Spotlight Search (🔍 magnifying glass, top right). Type <em>TextEdit</em> and press Enter.</div>
+      </div>
+      <div class="step">
+        <div class="step-dot">3</div>
+        <div class="step-body"><strong>Paste your code</strong> into the TextEdit window.</div>
+      </div>
+      <div class="step">
+        <div class="step-dot">4</div>
+        <div class="step-body">
+          <strong>Convert to plain text:</strong> <em>Format → Make Plain Text</em>. When the box appears, <strong>uncheck</strong> "Add .txt." Save as <em>index.html</em>.
+          <div class="why"><strong>Why?</strong> Rich text secretly adds formatting codes around your HTML. Those invisible codes break the app. Plain text keeps your code exactly as written.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">5</div>
+        <div class="step-body"><strong>Select all code</strong> to copy: <em>Edit → Select All</em>, then copy.</div>
+      </div>
+      <div class="step">
+        <div class="step-dot">6</div>
+        <div class="step-body"><strong>Embed on Google Sites:</strong> Open your Site → click <em>Insert</em> (right panel) → <em>Embed Code</em> → paste your code → click <strong>Apply</strong>.</div>
+      </div>
+      <div class="step">
+        <div class="step-dot">7</div>
+        <div class="step-body"><strong>Publish</strong> your site, then preview it and play through your quiz to confirm all 20 rooms work.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PART 6: SELF-CHECK -->
+  <div class="section">
+    <div class="section-header">
+      <div class="snum">6</div>
+      <h2>Before You Call Mr. G Over — Self-Check</h2>
+    </div>
+
+    <div class="callout green">
+      <div class="clbl">✓ Complete this checklist first</div>
+      Go through every item below yourself. If everything checks out, raise your hand for verification.
+    </div>
+
+    <ul class="checklist" style="margin-top:12px;">
+      <li><div class="cbox"></div><span>My app <strong>loads and shows the splash screen</strong> when opened.</span></li>
+      <li><div class="cbox"></div><span>I filled in <strong>all 5 CONFIG values</strong> (title, subtitle, teacher, subject, storageKey).</span></li>
+      <li><div class="cbox"></div><span>I have <strong>exactly 20 question objects</strong> in my QUESTIONS array.</span></li>
+      <li><div class="cbox"></div><span>Every question has all 5 fields: <code>room</code>, <code>question</code>, <code>choices</code>, <code>answer</code>, <code>hint</code>.</span></li>
+      <li><div class="cbox"></div><span>I double-checked each <code>answer</code> number using zero-indexing (0 = first choice, 1 = second…).</span></li>
+      <li><div class="cbox"></div><span>Clicking a <strong>correct choice</strong> shows the green "ACCESS GRANTED" message.</span></li>
+      <li><div class="cbox"></div><span>Clicking a <strong>wrong choice</strong> shows the shake animation and my hint.</span></li>
+      <li><div class="cbox"></div><span>My app is <strong>embedded and visible</strong> on my Google Site.</span></li>
+      <li><div class="cbox"></div><span>My Google Site is <strong>published</strong> (not just saved as a draft).</span></li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
